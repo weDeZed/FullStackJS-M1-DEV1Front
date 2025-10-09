@@ -135,7 +135,7 @@ Affiche la liste de tous les utilisateurs (via `/users`).
 
 ---
 
-## 👨‍💻 Auteur
+## Auteur
 
 **Juba Chabane**  
 ---
