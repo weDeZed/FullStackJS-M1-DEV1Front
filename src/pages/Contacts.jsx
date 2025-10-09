@@ -66,7 +66,6 @@ export default function Contacts() {
   };
 
   const upd = async (id, patch) => {
-    // conservé pour compatibilité template, mais non utilisé
   };
 
   const delC = async (id) => {

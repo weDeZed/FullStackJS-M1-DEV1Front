@@ -1,5 +1,3 @@
-
-// src/App.jsx
 import { Link, Outlet } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';

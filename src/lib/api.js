@@ -25,20 +25,19 @@ async function request(path, opts = {}) {
 
 export const api = {
   // AUTH
-  register: (payload) => request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }), // mail+mdp requis :contentReference[oaicite:7]{index=7}
+  register: (payload) => request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }), 
   login: async (payload) => {
-    const data = await request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }); // { token } :contentReference[oaicite:8]{index=8}
+    const data = await request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }); 
     localStorage.setItem('token', data.token);
     return data;
   },
   logout: () => localStorage.removeItem('token'),
 
-  // USERS (protégé)
-  getUsers: () => request('/users'), // retourne users sans password :contentReference[oaicite:9]{index=9} :contentReference[oaicite:10]{index=10}
+  getUsers: () => request('/users'), 
 
-  // CONTACTS (protégé)
-  getContacts: () => request('/contacts'), // filtrés par req.user.userId :contentReference[oaicite:11]{index=11}
-  createContact: (payload) => request('/contacts', { method: 'POST', body: JSON.stringify(payload) }), // { firstName,lastName,phone } :contentReference[oaicite:12]{index=12}
-  updateContact: (id, patch) => request(`/contacts/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }), // :contentReference[oaicite:13]{index=13}
-  deleteContact: (id) => request(`/contacts/${id}`, { method: 'DELETE' }), // :contentReference[oaicite:14]{index=14}
+  
+  getContacts: () => request('/contacts'), 
+  createContact: (payload) => request('/contacts', { method: 'POST', body: JSON.stringify(payload) }), 
+  updateContact: (id, patch) => request(`/contacts/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }), 
+  deleteContact: (id) => request(`/contacts/${id}`, { method: 'DELETE' }), 
 };

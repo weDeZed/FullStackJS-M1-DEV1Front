@@ -1,5 +1,3 @@
-// src/main.jsx
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
@@ -15,7 +13,7 @@ const router = createBrowserRouter([
   { path: '/login', element: <Login /> },
   { path: '/register', element: <Register /> },
   {
-    element: <ProtectedRoute />, // tout ce qui suit requiert d'être connecté
+    element: <ProtectedRoute />, // connexion requise
     children: [
       {
         path: '/',

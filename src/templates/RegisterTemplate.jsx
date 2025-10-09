@@ -29,12 +29,12 @@ export default function RegisterTemplate({ form, setForm, err, submit }) {
               required
             />
             <TextField
-              label="Nom (optionnel)"
+              label="Nom"
               value={form.name}
               onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
             />
             <TextField
-              label="Téléphone (optionnel)"
+              label="Téléphone"
               value={form.phone}
               onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
             />
