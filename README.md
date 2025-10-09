@@ -1,16 +1,142 @@
-# React + Vite
+#  MyContacts — Frontend React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface utilisateur du projet **MyContacts**, une application de gestion de contacts avec authentification.  
+Ce front-end est construit avec **React 18**, **React Router v6**, **Material UI v5** et communique avec l’API backend Express/MongoDB.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+##  Fonctionnalités
 
-## React Compiler
+-  **Connexion / inscription** d’utilisateurs
+-  **Protection des routes** via `ProtectedRoute`
+-  **Affichage et gestion des utilisateurs**
+-  **CRUD complet sur les contacts** (création, modification, suppression)
+-  **Persistance de la session** via JWT stocké dans `localStorage`
+-  **UI moderne** avec **Material UI**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+##  Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+###  Cloner le dépôt
+```bash
+git clone https://github.com/weDeZed/FullStackJS-M1-DEV1Front.git
+```
+
+###  Installer les dépendances
+```bash
+npm install
+```
+
+### Créer le fichier `.env`
+Dans la racine du projet (au même niveau que `package.json`) :
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+---
+
+##  Démarrer l’application
+
+```bash
+npm run dev
+```
+
+L’application est accessible sur :
+```
+http://localhost:5173
+```
+---
+
+## Fonctionnement global
+
+### Authentification
+Le composant `AuthContext` gère la connexion et le stockage du token JWT :
+```js
+localStorage.setItem('token', data.token);
+```
+Ce token est automatiquement ajouté à toutes les requêtes API via le module `api.js`.
+
+---
+
+### Structure du router
+
+Les routes sont définies dans `main.jsx` :
+
+```jsx
+const router = createBrowserRouter([
+  { path: '/', element: <Login /> },
+  { path: '/login', element: <Login /> },
+  { path: '/register', element: <Register /> },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        element: <App />,
+        children: [
+          { path: 'contacts', element: <Contacts /> },
+          { path: 'users', element: <Users /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <p>404 — Oups</p> },
+]);
+```
+
+Toutes les routes internes (`/contacts`, `/users`) sont protégées par `ProtectedRoute`, qui redirige vers `/login` si aucun token n’est présent.
+
+---
+
+## Communication avec l’API
+
+### Fichier : `src/lib/api.js`
+```js
+const API_URL = import.meta.env.VITE_API_URL;
+
+async function request(path, opts = {}) {
+  const res = await fetch(`${API_URL}${path}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${localStorage.getItem('token')}`,
+    },
+    ...opts,
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+```
+
+### Endpoints utilisés :
+- `/auth/register`
+- `/auth/login`
+- `/users`
+- `/contacts` (CRUD complet)
+
+---
+
+## Pages principales
+
+### `Login.jsx`
+Permet la connexion avec email/mot de passe.  
+Utilise `AuthContext` pour stocker le token.
+
+### `Register.jsx`
+Inscrit un nouvel utilisateur via `/auth/register`.
+
+### `Contacts.jsx`
+Affiche tous les contacts, permet :
+- l’ajout de nouveaux contacts  
+- la modification et la suppression  
+- l’actualisation automatique via `useEffect`
+
+### `Users.jsx`
+Affiche la liste de tous les utilisateurs (via `/users`).
+
+---
+
+## 👨‍💻 Auteur
+
+**Juba Chabane**  
+---
+
